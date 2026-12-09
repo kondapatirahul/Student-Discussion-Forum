@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply response times — CampusTalk</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav><a class="brand" href="../dashboard.html">CampusTalk</a><a href="../discussions.html">Discussions</a></nav></header>
+<main>
+<h1>Reply response times</h1>
+<p class="intro">Review how long your published discussions took to receive a first reply. Dates use UTC; detailed reports show up to 100 recent records.</p>
+<p id="status" role="status" class="notice"></p>
+<section class="panel">
+<form id="filters">
+<label>Period<select name="days"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+<button type="submit">Refresh</button>
+</form>
+<button id="export" type="button" disabled>Export CSV</button>
+<div id="results" aria-live="polite"></div>
+</section>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/session.js"></script>
+<script src="common.js"></script>
+<script src="insight-view.js"></script>
+<script src="reply-latency.js"></script>
+</body>
+</html>
