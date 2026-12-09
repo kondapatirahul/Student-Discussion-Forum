@@ -43,7 +43,7 @@ app.use('/api/posts', postRoutes);
 const fs = require('fs');
 const path = require('path');
 const communityDirectory = path.join(__dirname, 'community');
-for (const name of ['bookmarks', 'drafts', 'following', 'reports', 'study-groups']) {
+for (const name of ['bookmarks', 'drafts', 'following', 'reports', 'study-groups', 'polls', 'events', 'resources', 'planner', 'peer-help']) {
   const filename = path.join(communityDirectory, `${name}.routes.js`);
   if (fs.existsSync(filename)) app.use(`/api/community/${name}`, require(filename));
 }
