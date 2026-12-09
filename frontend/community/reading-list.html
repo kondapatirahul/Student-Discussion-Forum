@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic reading list — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../dashboard.html">CampusTalk</a>
+      <a href="../dashboard.html">Dashboard</a>
+      <a href="../discussions.html">Discussions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Academic reading list</h1>
+    <p class="intro">Track books and papers, reading progress and personal takeaways.</p>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <section class="panel" aria-label="Editor">
+      <h2 id="editor-title">New entry</h2>
+      <form id="editor">
+        <label>Reading title
+          <input name="title" maxlength="180" required>
+        </label>
+        <label>Author
+          <input name="author" maxlength="120" required>
+        </label>
+        <label>Total pages
+          <input name="totalPages" type="number" min="1" max="10000" required>
+        </label>
+        <label>Takeaways
+          <textarea name="takeaways" maxlength="5000" required></textarea>
+        </label>
+        <button type="submit">Save</button>
+        <button type="button" class="secondary" id="cancel" hidden>Cancel edit</button>
+      </form>
+    </section>
+    <section class="panel" aria-label="Search and filters">
+      <form id="filters">
+        <label>Search<input name="search" maxlength="100" type="search"></label>
+        <label>View<select name="scope"><option value="all">All entries</option><option value="filtered">Unfinished reading</option></select></label>
+        <button type="submit">Apply filters</button>
+      </form>
+      
+    </section>
+    <section aria-label="Results">
+      <div id="results"></div>
+      <div class="pagination">
+        <button id="previous" class="secondary" disabled>Previous</button>
+        <span id="page">Page 1</span>
+        <button id="next" class="secondary" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="reading-list.js"></script>
+</body>
+</html>
