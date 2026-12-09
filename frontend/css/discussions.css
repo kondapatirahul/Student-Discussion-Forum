@@ -9,7 +9,7 @@
 .discussion-card h2 { font-size: 1.18rem; letter-spacing: -.02em; }
 .discussion-card p { line-height: 1.65; }
 .discussion-meta { color: #778096; font-size: .84rem; }
-.discussion-category { background: #eef2ff; color: #425de6; font-weight: 600; }
+.discussion-category { background: #eef2ff; color: #425de6; font-weight: 600; transition: background-color 0.2s ease, color 0.2s ease; }
 .feed-loading, .feed-empty { padding: 3rem 1.5rem; text-align: center; border: 1px dashed #dce2ee; border-radius: 18px; color: #778096; background: #fbfcff; }
 .feed-empty h2 { color: #1e293b; }
 .feed-pagination button { min-width: 112px; }
