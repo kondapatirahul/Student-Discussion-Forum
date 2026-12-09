@@ -35,3 +35,6 @@
 .category-count { min-width: 28px; padding: .2rem .45rem; border-radius: 8px; background: #fff; color: #6c7690; text-align: center; font-size: .75rem; }
 .dashboard-tip { border: 1px solid #e4e9fb; border-radius: 15px; background: #f1f4ff; }
 .tip-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px; color: #425de6; background: #fff; font-size: 1.1rem; }
+.category-row:hover {
+  background: #eef2ff;
+}
