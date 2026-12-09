@@ -28,7 +28,13 @@
 }
 .comment-composer textarea:focus, .comment-edit-form textarea:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
 .comment-list { display: grid; gap: .85rem; }
-.comment-card { padding: 1rem 1.1rem; border: 1px solid #edf0f5; border-radius: 14px; background: #fff; }
+.comment-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
 .comment-card.reply-card { margin-left: clamp(1rem, 5vw, 3rem); background: #fbfcff; }
 .comment-author-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: #edf0ff; color: #425de6; font-size: .8rem; font-weight: 800; }
 .comment-body { color: #46516a; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
