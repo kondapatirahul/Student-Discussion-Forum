@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course notebook — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../dashboard.html">CampusTalk</a>
+      <a href="../dashboard.html">Dashboard</a>
+      <a href="../discussions.html">Discussions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Course notebook</h1>
+    <p class="intro">Keep private course notes with searchable topics and pinned entries.</p>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <section class="panel" aria-label="Editor">
+      <h2 id="editor-title">New entry</h2>
+      <form id="editor">
+        <label>Note title
+          <input name="title" maxlength="140" required>
+        </label>
+        <label>Course
+          <input name="course" maxlength="100" required>
+        </label>
+        <label>Note
+          <textarea name="content" maxlength="10000" required></textarea>
+        </label>
+        <button type="submit">Save</button>
+        <button type="button" class="secondary" id="cancel" hidden>Cancel edit</button>
+      </form>
+    </section>
+    <section class="panel" aria-label="Search and filters">
+      <form id="filters">
+        <label>Search<input name="search" maxlength="100" type="search"></label>
+        <label>View<select name="scope"><option value="all">All entries</option><option value="filtered">Pinned notes</option></select></label>
+        <button type="submit">Apply filters</button>
+      </form>
+      
+    </section>
+    <section aria-label="Results">
+      <div id="results"></div>
+      <div class="pagination">
+        <button id="previous" class="secondary" disabled>Previous</button>
+        <span id="page">Page 1</span>
+        <button id="next" class="secondary" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="course-notes.js"></script>
+</body>
+</html>
