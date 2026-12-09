@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thread annotations — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header><nav><a class="brand" href="../dashboard.html">CampusTalk</a><a href="../discussions.html">Discussions</a></nav></header>
+  <main>
+    <h1>Thread annotations</h1>
+    <p class="intro">Private annotations attached to discussions. Only you can view these records.</p>
+    <p id="status" role="status" class="notice"></p>
+    <section class="panel">
+      <form id="editor">
+        <label>Discussion ID<input name="targetId" required pattern="[a-fA-F0-9]{24}"></label>
+        <label>Note<textarea name="note" required maxlength="2000" rows="4"></textarea></label>
+        <button type="submit">Save</button>
+        <button type="button" id="cancel" hidden>Cancel edit</button>
+      </form>
+    </section>
+    <section class="panel">
+      <form id="filters">
+        <label>Status<select name="status"><option value="all">All</option><option value="open">Open</option><option value="done">Completed</option></select></label>
+        <button type="submit">Filter</button>
+      </form>
+      <div id="results" aria-live="polite"></div>
+      <div class="actions"><button id="previous">Previous</button><span id="page"></span><button id="next">Next</button></div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="thread-notes.js"></script>
+</body>
+</html>
