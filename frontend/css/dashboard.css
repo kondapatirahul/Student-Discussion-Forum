@@ -8,6 +8,7 @@
   border: 1px solid #e9edf6;
   border-radius: 16px;
   padding: 1.35rem;
+  transition: box-shadow 0.2s ease;
 }
 
 .metric-card {
