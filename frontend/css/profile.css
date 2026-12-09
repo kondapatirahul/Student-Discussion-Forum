@@ -2,6 +2,7 @@
 .profile-avatar { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 20px; background: #eaf0ff; color: #425de6; font-size: 1.25rem; font-weight: 900; border: 2px solid #dbe4ff; }
 .profile-details { margin: 0; border-top: 1px solid #edf0f6; }
 .profile-details > div { display: grid; grid-template-columns: minmax(130px, .7fr) 1.3fr; gap: 1rem; padding: 1rem .25rem; border-bottom: 1px solid #edf0f6; }
+.profile-details > div:hover { background-color: #f8faff; }
 .profile-details dt { color: #778198; font-size: .86rem; font-weight: 600; }
 .profile-details dd { margin: 0; color: #202b45; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 575.98px) {
