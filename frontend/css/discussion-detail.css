@@ -20,7 +20,12 @@
 
 .comments-section { padding-top: 1.6rem; border-top: 1px solid #edf0f5; }
 .comment-composer { padding: 1.1rem; border: 1px solid #e8ecf5; border-radius: 16px; background: #fbfcff; }
-.comment-composer textarea, .comment-edit-form textarea { border-color: #dfe4ef; border-radius: 10px; resize: vertical; }
+.comment-composer textarea, .comment-edit-form textarea {
+  border-color: #dfe4ef;
+  border-radius: 10px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
 .comment-composer textarea:focus, .comment-edit-form textarea:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
 .comment-list { display: grid; gap: .85rem; }
 .comment-card { padding: 1rem 1.1rem; border: 1px solid #edf0f5; border-radius: 14px; background: #fff; }
