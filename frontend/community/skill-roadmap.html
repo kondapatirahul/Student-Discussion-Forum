@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill roadmap — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header><nav aria-label="Main navigation">
+    <a class="brand" href="../dashboard.html">CampusTalk</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../discussions.html">Discussions</a>
+  </nav></header>
+  <main>
+    <h1>Skill roadmap</h1>
+    <p class="intro">Plan skill development and review learning progress.</p>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <section class="panel" aria-label="Summary">
+      <h2>Status overview</h2>
+      <p id="summary" aria-live="polite"></p>
+    </section>
+    <section class="panel" aria-label="Editor">
+      <h2 id="editor-title">New entry</h2>
+      <form id="editor">
+        <label>Skill
+          <input name="skill" maxlength="120" required>
+        </label>
+        <label>Learning objective
+          <textarea name="objective" maxlength="2000" required></textarea>
+        </label>
+        <label>Practice plan
+          <textarea name="practice" maxlength="3000" required></textarea>
+        </label>
+        <label>Target date
+          <input type="date" name="targetDate" required>
+        </label>
+        <label>Progress (0–100)
+          <input type="number" name="progress" min="0" max="100" step="1" required>
+        </label>
+        <button type="submit">Save</button>
+        <button type="button" class="secondary" id="cancel" hidden>Cancel edit</button>
+      </form>
+    </section>
+    <section class="panel" aria-label="Filters">
+      <form id="filters">
+        <label>Search<input name="search" type="search" maxlength="100"></label>
+        <label>Status<select name="status"><option value="">All statuses</option><option value="planned">Planned</option><option value="learning">Learning</option><option value="paused">Paused</option><option value="mastered">Mastered</option></select></label>
+        <button type="submit">Apply filters</button>
+      </form>
+    </section>
+    <section aria-label="Entries">
+      <div id="results"></div>
+      <div class="pagination">
+        <button id="previous" class="secondary" disabled>Previous</button>
+        <span id="page">Page 1</span>
+        <button id="next" class="secondary" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="skill-roadmap.js"></script>
+</body>
+</html>
