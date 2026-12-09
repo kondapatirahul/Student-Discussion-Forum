@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Following — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../dashboard.html">CampusTalk</a>
+      <a href="../dashboard.html">Dashboard</a>
+      <a href="../discussions.html">Discussions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Following</h1>
+    <p class="intro">Build a feed from authors you follow.</p>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <section class="panel" aria-label="Editor">
+      <form id="editor">
+        <label>Discussion ID<input name="postId" required pattern="[a-fA-F0-9]{24}"></label>
+        <button type="submit">Follow author</button>
+      </form>
+    </section>
+    <section aria-label="Results">
+      <button id="feed" class="secondary">Recent posts</button><button id="authors" class="secondary">Followed authors</button>
+      <div id="results"></div>
+      <div class="pagination">
+        <button id="previous" class="secondary" disabled>Previous</button>
+        <span id="page">Page 1</span>
+        <button id="next" class="secondary" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="following.js"></script>
+</body>
+</html>
