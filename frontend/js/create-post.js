@@ -23,6 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   content.addEventListener('input', updateCounter);
+  const savedDraft = sessionStorage.getItem('campustalk_publish_draft');
+  if (savedDraft) {
+    sessionStorage.removeItem('campustalk_publish_draft');
+    try {
+      const draft = JSON.parse(savedDraft);
+      form.elements.title.value = draft.title || '';
+      form.elements.category.value = draft.category || 'General';
+      content.value = draft.content || '';
+      updateCounter();
+    } catch (_error) { /* Ignore malformed local draft data. */ }
+  }
+
   updateCounter();
 
   form.addEventListener('submit', async (event) => {
