@@ -7,5 +7,8 @@
   line-height: 1.15;
 }
 .auth-card .form-control { border-color: #dfe4ef; border-radius: 10px; }
+.auth-card .form-control::placeholder {
+  color: #9aa4b8;
+}
 .auth-card .form-control:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
 @media (max-width: 575.98px) { .auth-card { padding: 1.35rem; } }
