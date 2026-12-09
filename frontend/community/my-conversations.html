@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My conversations — CampusTalk</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header><nav aria-label="Main navigation"><a class="brand" href="../dashboard.html">CampusTalk</a><a href="../discussions.html">Discussions</a><a href="../dashboard.html">Dashboard</a></nav></header>
+  <main>
+    <h1>My conversations</h1>
+    <p class="intro">Revisit discussions you have commented on.</p>
+    <p id="status" role="status" class="notice"></p>
+    <section class="panel">
+      <form id="filters">
+        <label>Search title<input name="search" maxlength="100" type="search"></label>
+        <label>Category<select name="category"><option value="">All categories</option><option>Programming</option><option>Academics</option><option>Projects</option><option>Campus Life</option><option>Placements</option><option>General</option></select></label>
+        <label>Published within<select name="days"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select></label>
+        <button type="submit">Find discussions</button>
+      </form>
+      <p class="muted">Shows matching discussions in newest-first order.</p>
+      <div id="results" aria-live="polite"></div>
+      <div class="pagination"><button id="previous" disabled>Previous</button><span id="page">Page 1</span><button id="next" disabled>Next</button></div>
+    </section>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="common.js"></script>
+  <script src="discovery.js"></script>
+  <script src="my-conversations.js"></script>
+</body>
+</html>
