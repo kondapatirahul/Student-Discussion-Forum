@@ -39,6 +39,16 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
 
+// Community modules are independently installed and mounted by name.
+const fs = require('fs');
+const path = require('path');
+const communityDirectory = path.join(__dirname, 'community');
+for (const name of ['bookmarks', 'drafts', 'following', 'reports', 'study-groups']) {
+  const filename = path.join(communityDirectory, `${name}.routes.js`);
+  if (fs.existsSync(filename)) app.use(`/api/community/${name}`, require(filename));
+}
+
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
