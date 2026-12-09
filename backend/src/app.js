@@ -43,7 +43,7 @@ app.use('/api/posts', postRoutes);
 const fs = require('fs');
 const path = require('path');
 const communityDirectory = path.join(__dirname, 'community');
-for (const name of ['bookmarks', 'drafts', 'following', 'reports', 'study-groups', 'polls', 'events', 'resources', 'planner', 'peer-help', 'flashcards', 'focus-log', 'course-notes', 'assignment-tracker', 'reading-list', 'project-journal', 'exam-calendar', 'skill-roadmap', 'internship-log', 'feedback-journal']) {
+for (const name of ['bookmarks', 'drafts', 'following', 'reports', 'study-groups', 'polls', 'events', 'resources', 'planner', 'peer-help', 'flashcards', 'focus-log', 'course-notes', 'assignment-tracker', 'reading-list', 'project-journal', 'exam-calendar', 'skill-roadmap', 'internship-log', 'feedback-journal', 'discussion-collections', 'topic-watch', 'course-glossary', 'study-checklists', 'question-bank']) {
   const filename = path.join(communityDirectory, `${name}.routes.js`);
   if (fs.existsSync(filename)) app.use(`/api/community/${name}`, require(filename));
 }
