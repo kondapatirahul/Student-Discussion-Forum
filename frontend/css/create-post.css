@@ -2,5 +2,9 @@
 .post-form-card h1 { letter-spacing: -.045em; }
 .post-form-card .form-control, .post-form-card .form-select { border-color: #dfe4ef; border-radius: 10px; }
 .post-form-card .form-control:focus, .post-form-card .form-select:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
-.post-form-card textarea { resize: vertical; min-height: 180px; }
+.post-form-card textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.6;
+}
 @media (max-width: 575.98px) { .post-form-card { padding: 1.25rem; } }
