@@ -117,6 +117,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  document.getElementById('printDiscussionButton').addEventListener('click', () => window.print());
+
   const copyLinkButton = document.getElementById('copyDiscussionLink');
   const copyLinkStatus = document.getElementById('copyLinkStatus');
   let copyLinkStatusTimer;

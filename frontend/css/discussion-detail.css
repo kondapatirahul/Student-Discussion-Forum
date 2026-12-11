@@ -63,3 +63,20 @@
 .reaction-button.is-liked, .reaction-inline.is-liked { color: #c12f58 !important; font-weight: 700; }
 .reaction-button:disabled, .reaction-inline:disabled { opacity: .65; cursor: wait; }
 .post-reaction-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+
+@media print {
+  @page { margin: 18mm; }
+  body { color: #000 !important; background: #fff !important; }
+  nav, body > footer, .back-link, #detailStatus, #detailActions, #authorActions,
+  #editPostPanel, .post-reaction-row, .comments-section, #communityActions,
+  #backToTop, button, .btn { display: none !important; }
+  .detail-container { max-width: none; min-height: 0; margin: 0 !important; padding: 0 !important; }
+  #discussionDetail { display: block !important; margin: 0 !important; }
+  .detail-card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .detail-card h1 { margin-bottom: 1rem !important; font-size: 24pt; }
+  .detail-category, .detail-date, .detail-author, #updatedDate, .discussion-content { color: #000 !important; }
+  .detail-category { border: 1px solid #666; background: transparent; }
+  .discussion-content { font-size: 12pt; line-height: 1.5; }
+  .detail-footer { margin-top: 1.5rem !important; }
+  .detail-footer > div { display: none !important; }
+}

@@ -25,6 +25,8 @@ The detail metadata includes an estimated reading time based on the discussion c
 
 The detail page also provides a floating Back to Top button after scrolling 300px.
 
+Use **Print** on the discussion page to print the title, metadata, author, and description without navigation or interactive controls.
+
 ## Local verification
 
 1. Start the backend with a working MongoDB connection.
