@@ -23,6 +23,8 @@ The page also provides a **Copy Link** button. It copies the current discussion 
 
 The detail metadata includes an estimated reading time based on the discussion content at 200 words per minute, rounded up to whole minutes with a one-minute minimum.
 
+The detail page also provides a floating Back to Top button after scrolling 300px.
+
 ## Local verification
 
 1. Start the backend with a working MongoDB connection.
