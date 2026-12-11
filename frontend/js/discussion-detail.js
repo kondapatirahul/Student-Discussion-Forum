@@ -52,7 +52,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('postTitle').textContent = post.title || 'Untitled discussion';
     document.getElementById('authorName').textContent = post.author?.name || 'Former student';
     document.getElementById('authorInitial').textContent = (post.author?.name || 'S').trim().charAt(0).toUpperCase();
-    document.getElementById('postContent').textContent = post.content || '';
+    const content = post.content || '';
+    document.getElementById('postContent').textContent = content;
+    const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('readingTime').textContent = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
     const likeButton = document.getElementById('postLikeButton');
     const likeHint = document.getElementById('postLikeHint');
     likeButton.classList.toggle('is-liked', Boolean(post.isLiked));
