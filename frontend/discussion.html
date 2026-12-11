@@ -76,7 +76,11 @@
       </section>
       <div class="detail-footer d-flex flex-wrap justify-content-between align-items-center gap-3 mt-5">
         <span class="small text-secondary" id="updatedDate"></span>
-        <a class="btn btn-outline-primary btn-sm" href="discussions.html">Explore more discussions</a>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm" id="copyDiscussionLink" type="button">Copy Link</button>
+          <span class="small d-none" id="copyLinkStatus" role="status" aria-live="polite"></span>
+          <a class="btn btn-outline-primary btn-sm" href="discussions.html">Explore more discussions</a>
+        </div>
       </div>
       <section class="comments-section mt-5" aria-labelledby="commentsHeading">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">

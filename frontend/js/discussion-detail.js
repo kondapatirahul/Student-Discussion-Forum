@@ -93,6 +93,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  const copyLinkButton = document.getElementById('copyDiscussionLink');
+  const copyLinkStatus = document.getElementById('copyLinkStatus');
+  let copyLinkStatusTimer;
+  copyLinkButton.addEventListener('click', async () => {
+    copyLinkButton.disabled = true;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyLinkStatus.textContent = 'Link copied successfully!';
+      copyLinkStatus.className = 'small text-success';
+    } catch {
+      copyLinkStatus.textContent = "Unable to copy the link. Please copy the URL from your browser's address bar.";
+      copyLinkStatus.className = 'small text-danger';
+    } finally {
+      copyLinkButton.disabled = false;
+      window.clearTimeout(copyLinkStatusTimer);
+      copyLinkStatusTimer = window.setTimeout(() => {
+        copyLinkStatus.textContent = '';
+        copyLinkStatus.classList.add('d-none');
+      }, 3000);
+    }
+  });
+
   document.getElementById('postLikeButton').addEventListener('click', async () => {
     const token = window.CampusTalkSession?.getToken();
     if (!token) { window.location.href = 'login.html'; return; }
