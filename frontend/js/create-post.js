@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const button = document.getElementById('publishButton');
   const content = document.getElementById('content');
   const counter = document.getElementById('contentCounter');
+  const wordCounter = document.getElementById('contentWordCount');
 
   if (!form || !message || !button) return;
 
@@ -20,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateCounter() {
     counter.textContent = `${content.value.length} / 10000`;
+    const wordCount = content.value.trim().split(/\s+/).filter(Boolean).length;
+    wordCounter.textContent = `${wordCount} words`;
   }
 
   content.addEventListener('input', updateCounter);
