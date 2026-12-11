@@ -76,12 +76,35 @@
 
       const body = document.createElement('p');
       body.className = 'comment-body mt-3 mb-2';
-      body.textContent = comment.content || '';
+      const commentText = comment.content || '';
+      body.textContent = commentText;
 
       const actionBar = document.createElement('div');
       actionBar.className = 'comment-actions';
       const currentUser = session?.getUser();
       const ownsComment = Boolean(currentUser?.id && comment.author?.id && String(currentUser.id) === String(comment.author.id));
+
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.className = 'btn btn-link btn-sm text-decoration-none p-0 me-2';
+      copyButton.textContent = 'Copy';
+      let copyFeedbackTimer;
+      copyButton.addEventListener('click', async () => {
+        copyButton.disabled = true;
+        try {
+          await navigator.clipboard.writeText(commentText);
+          copyButton.textContent = 'Copied!';
+          window.clearTimeout(copyFeedbackTimer);
+          copyFeedbackTimer = window.setTimeout(() => {
+            copyButton.textContent = 'Copy';
+          }, 2000);
+        } catch {
+          showStatus('Could not copy comment text. Please try again.', 'warning');
+        } finally {
+          copyButton.disabled = false;
+        }
+      });
+      actionBar.append(copyButton);
 
       const likeButton = document.createElement('button');
       likeButton.type = 'button';
