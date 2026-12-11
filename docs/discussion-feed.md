@@ -18,7 +18,7 @@ The response includes `data.posts`, pagination metadata, and the applied filters
 
 ## Frontend
 
-Open `frontend/discussions.html` through Live Server. Use the search box, category selector, sort selector, and previous/next controls to browse the feed. The page uses textContent for post-provided content rather than injecting it as HTML.
+Open `frontend/discussions.html` through Live Server. Use the search box, category selector, sort selector, and previous/next controls to browse the feed. Press `/` outside editable fields to focus search; press `Escape` while search is focused to clear it and remove focus. The page uses textContent for post-provided content rather than injecting it as HTML.
 
 ## Local verification
 

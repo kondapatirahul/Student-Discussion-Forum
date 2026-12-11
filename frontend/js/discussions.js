@@ -176,6 +176,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const typingInField = target instanceof HTMLElement &&
+      (target.matches('input, textarea') || target.isContentEditable);
+
+    if (event.key === '/' && !typingInField && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+
+    if (event.key === 'Escape' && document.activeElement === searchInput) {
+      event.preventDefault();
+      const hadSearch = Boolean(searchInput.value);
+      searchInput.value = '';
+      searchInput.blur();
+      if (hadSearch) {
+        state.page = 1;
+        loadPosts();
+      }
+    }
+  });
+
   document.getElementById('filterForm').addEventListener('submit', (event) => {
     event.preventDefault();
     state.page = 1;
