@@ -17,7 +17,7 @@ The feed links each discussion title and its **Read full discussion** link to:
 
 `discussion.html?id=<post-id>`
 
-The detail page validates the ID format before requesting the API. Post content and author fields are rendered with `textContent`, and line breaks are preserved with CSS rather than interpreting post content as HTML.
+The detail page validates the ID format before requesting the API. The creation date is shown relatively, with the full date available on hover. Post content and author fields are rendered with `textContent`, and line breaks are preserved with CSS rather than interpreting post content as HTML.
 
 The page also provides a **Copy Link** button. It copies the current discussion URL and displays a temporary success message; if clipboard access is unavailable, it asks the user to copy the URL from the address bar.
 

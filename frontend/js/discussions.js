@@ -24,9 +24,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function formatDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return 'Date unavailable';
     return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  }
+
+  function formatRelativeDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Date unavailable';
+    const elapsed = Date.now() - date.getTime();
+    if (elapsed < 0) return formatDate(value);
+    if (elapsed < 60000) return 'Just now';
+
+    const minutes = Math.floor(elapsed / 60000);
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+
+    const hours = Math.floor(elapsed / 3600000);
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+
+    const days = Math.floor(elapsed / 86400000);
+    return days === 1 ? 'Yesterday' : `${days} days ago`;
   }
 
   function makeReactionButton(targetType, targetId, count, liked) {
@@ -75,7 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = document.createElement('time');
     date.className = 'discussion-meta';
     date.dateTime = post.createdAt || '';
-    date.textContent = formatDate(post.createdAt);
+    date.title = formatDate(post.createdAt);
+    date.textContent = formatRelativeDate(post.createdAt);
     top.append(category, date);
 
     const title = document.createElement('h2');
