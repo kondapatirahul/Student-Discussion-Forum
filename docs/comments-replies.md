@@ -13,7 +13,7 @@ Comment content must contain 2–2000 characters. Replies are one level deep. Th
 
 ## Frontend
 
-The discussion detail page now includes a comment composer, reply context, comment count, comment list, and pagination. Signed-out visitors can read comments; signing in is required to add a comment or reply. Authors can edit or delete their own comments. All user-generated text is inserted with `textContent`.
+The discussion detail page now includes a comment composer, reply context, comment count, comment list, and pagination. Signed-out visitors can read comments; signing in is required to add a comment or reply. Authors can edit or delete their own comments. Each comment and reply has a **Copy** button for copying its text. All user-generated text is inserted with `textContent`.
 
 ## Local verification
 
