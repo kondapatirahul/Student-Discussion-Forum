@@ -11,6 +11,9 @@
     const status = document.getElementById('commentStatus');
     const count = document.getElementById('commentCount');
     const counter = document.getElementById('commentCounter');
+    const characterWarning = document.getElementById('commentCharacterWarning');
+    const maxLength = content.maxLength;
+    const warningThreshold = Math.ceil(maxLength * 0.8);
     const loginHint = document.getElementById('commentLoginHint');
     const replyContext = document.getElementById('replyContext');
     const replyContextText = document.getElementById('replyContextText');
@@ -36,7 +39,19 @@
     }
 
     function updateCounter() {
-      counter.textContent = `${content.value.length} / 2000`;
+      const currentLength = content.value.length;
+      counter.textContent = `${currentLength} / ${maxLength}`;
+
+      if (currentLength >= maxLength) {
+        characterWarning.textContent = `Character limit reached (${maxLength} characters).`;
+        characterWarning.className = 'small text-danger mt-2 mb-0';
+      } else if (currentLength >= warningThreshold) {
+        characterWarning.textContent = `Approaching the ${maxLength}-character limit.`;
+        characterWarning.className = 'small text-warning-emphasis mt-2 mb-0';
+      } else {
+        characterWarning.textContent = '';
+        characterWarning.className = 'small d-none mt-2 mb-0';
+      }
     }
 
     function formatDate(value) {
