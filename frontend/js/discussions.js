@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const message = document.getElementById('feedMessage');
   const summary = document.getElementById('resultSummary');
   const pageSummary = document.getElementById('pageSummary');
+  const activeFilterIndicator = document.getElementById('activeFilterIndicator');
   const searchInput = document.getElementById('searchInput');
   const categoryFilter = document.getElementById('categoryFilter');
   const sortFilter = document.getElementById('sortFilter');
@@ -21,6 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function hideMessage() {
     message.textContent = '';
     message.classList.add('d-none');
+  }
+
+  function updateFilterIndicator() {
+    const hasCategory = Boolean(categoryFilter.value);
+    const hasSearch = Boolean(searchInput.value.trim());
+    categoryFilter.classList.toggle('is-filter-active', hasCategory);
+    activeFilterIndicator.classList.toggle('d-none', !hasSearch && !hasCategory);
   }
 
   function formatDate(value) {
@@ -211,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
       event.preventDefault();
       const hadSearch = Boolean(searchInput.value);
       searchInput.value = '';
+      updateFilterIndicator();
       searchInput.blur();
       if (hadSearch) {
         state.page = 1;
@@ -222,14 +231,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filterForm').addEventListener('submit', (event) => {
     event.preventDefault();
     state.page = 1;
+    updateFilterIndicator();
     loadPosts();
   });
+
+  searchInput.addEventListener('input', updateFilterIndicator);
+  categoryFilter.addEventListener('change', updateFilterIndicator);
 
   document.getElementById('clearFilters').addEventListener('click', () => {
     searchInput.value = '';
     categoryFilter.value = '';
     sortFilter.value = 'latest';
     state.page = 1;
+    updateFilterIndicator();
     loadPosts();
   });
 
@@ -249,5 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  updateFilterIndicator();
   loadPosts();
 });

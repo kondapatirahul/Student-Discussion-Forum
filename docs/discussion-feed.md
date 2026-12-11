@@ -18,7 +18,7 @@ The response includes `data.posts`, pagination metadata, and the applied filters
 
 ## Frontend
 
-Open `frontend/discussions.html` through Live Server. Use the search box, category selector, sort selector, and previous/next controls to browse the feed. Discussion creation dates are shown relatively, with the full date available on hover. Press `/` outside editable fields to focus search; press `Escape` while search is focused to clear it and remove focus. A floating Back to Top button appears after scrolling 300px. The page uses textContent for post-provided content rather than injecting it as HTML.
+Open `frontend/discussions.html` through Live Server. Use the search box, category selector, sort selector, and previous/next controls to browse the feed. The category selector highlights a selected category, and an active-filter indicator appears for a search query or selected category (sorting alone does not activate it). Discussion creation dates are shown relatively, with the full date available on hover. Press `/` outside editable fields to focus search; press `Escape` while search is focused to clear it and remove focus. A floating Back to Top button appears after scrolling 300px. The page uses textContent for post-provided content rather than injecting it as HTML.
 
 ## Local verification
 
