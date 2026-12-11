@@ -15,6 +15,8 @@ The discussion detail page displays edit/delete controls only when the signed-in
 
 Editing opens a validated form prefilled with the current post. Saving sends a PATCH request and refreshes the displayed post. Deleting requires a browser confirmation and then returns to the discussion feed. A missing/expired session redirects to login.
 
+The edit form displays a live word count for the description.
+
 ## Local verification
 
 1. Register two separate student accounts.

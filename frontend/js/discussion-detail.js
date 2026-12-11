@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const deleteButton = document.getElementById('deletePostButton');
   const editContent = document.getElementById('editContent');
   const editCounter = document.getElementById('editContentCounter');
+  const editWordCounter = document.getElementById('editContentWordCount');
   const postId = new URLSearchParams(window.location.search).get('id');
   let loadedPost = null;
 
@@ -60,6 +61,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function updateContentCounter() {
     editCounter.textContent = `${editContent.value.length} / 10000`;
+    const wordCount = editContent.value.trim().split(/\s+/).filter(Boolean).length;
+    editWordCounter.textContent = `${wordCount} words`;
   }
 
   function renderPost(post) {
