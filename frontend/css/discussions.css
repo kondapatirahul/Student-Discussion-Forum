@@ -3,6 +3,7 @@
 .feed-toolbar, .discussion-card { border: 1px solid #e8ecf5; border-radius: 18px; background: #fff; box-shadow: 0 12px 38px rgba(25, 43, 91, .045); }
 .feed-toolbar .form-control, .feed-toolbar .form-select { min-height: 44px; border-color: #dfe4ef; border-radius: 10px; transition: border-color 0.2s ease; }
 .feed-toolbar .form-control:focus, .feed-toolbar .form-select:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
+.feed-toolbar .form-select.is-filter-active { border-color: #425de6; background-color: #eef2ff; }
 .discussion-list { display: grid; gap: 1rem; }
 .discussion-card { padding: 1.35rem 1.5rem; transition: transform .18s ease, box-shadow .18s ease; }
 .discussion-card:hover { transform: translateY(-2px); box-shadow: 0 16px 42px rgba(25, 43, 91, .08); }
