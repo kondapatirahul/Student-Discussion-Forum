@@ -3,6 +3,8 @@
 ## Frontend
 Open `frontend/create-post.html` through Live Server after logging in. The page requires a valid session token and redirects to login if none is present.
 
+The description field displays a live word count while typing.
+
 ## API
 `POST /api/posts`
 

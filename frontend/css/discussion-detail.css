@@ -20,11 +20,26 @@
 
 .comments-section { padding-top: 1.6rem; border-top: 1px solid #edf0f5; }
 .comment-composer { padding: 1.1rem; border: 1px solid #e8ecf5; border-radius: 16px; background: #fbfcff; }
-.comment-composer textarea, .comment-edit-form textarea { border-color: #dfe4ef; border-radius: 10px; resize: vertical; }
+.comment-composer textarea, .comment-edit-form textarea {
+  border-color: #dfe4ef;
+  border-radius: 10px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
 .comment-composer textarea:focus, .comment-edit-form textarea:focus { border-color: #8798f2; box-shadow: 0 0 0 .2rem rgba(66, 93, 230, .12); }
 .comment-list { display: grid; gap: .85rem; }
-.comment-card { padding: 1rem 1.1rem; border: 1px solid #edf0f5; border-radius: 14px; background: #fff; }
-.comment-card.reply-card { margin-left: clamp(1rem, 5vw, 3rem); background: #fbfcff; }
+.comment-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+.comment-card.reply-card { margin-left: clamp(1rem, 5vw, 3rem); background: #fbfcff; .comment-card.reply-card {
+  margin-left: clamp(1rem, 5vw, 3rem);
+  background: #fbfcff;
+  border-left: 3px solid #dbe4ff;
+} }
 .comment-author-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: #edf0ff; color: #425de6; font-size: .8rem; font-weight: 800; }
 .comment-body { color: #46516a; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .comment-meta { color: #8790a2; font-size: .78rem; }
@@ -48,3 +63,20 @@
 .reaction-button.is-liked, .reaction-inline.is-liked { color: #c12f58 !important; font-weight: 700; }
 .reaction-button:disabled, .reaction-inline:disabled { opacity: .65; cursor: wait; }
 .post-reaction-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+
+@media print {
+  @page { margin: 18mm; }
+  body { color: #000 !important; background: #fff !important; }
+  nav, body > footer, .back-link, #detailStatus, #detailActions, #authorActions,
+  #editPostPanel, .post-reaction-row, .comments-section, #communityActions,
+  #backToTop, button, .btn { display: none !important; }
+  .detail-container { max-width: none; min-height: 0; margin: 0 !important; padding: 0 !important; }
+  #discussionDetail { display: block !important; margin: 0 !important; }
+  .detail-card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .detail-card h1 { margin-bottom: 1rem !important; font-size: 24pt; }
+  .detail-category, .detail-date, .detail-author, #updatedDate, .discussion-content { color: #000 !important; }
+  .detail-category { border: 1px solid #666; background: transparent; }
+  .discussion-content { font-size: 12pt; line-height: 1.5; }
+  .detail-footer { margin-top: 1.5rem !important; }
+  .detail-footer > div { display: none !important; }
+}

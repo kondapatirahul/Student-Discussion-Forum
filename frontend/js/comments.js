@@ -11,6 +11,9 @@
     const status = document.getElementById('commentStatus');
     const count = document.getElementById('commentCount');
     const counter = document.getElementById('commentCounter');
+    const characterWarning = document.getElementById('commentCharacterWarning');
+    const maxLength = content.maxLength;
+    const warningThreshold = Math.ceil(maxLength * 0.8);
     const loginHint = document.getElementById('commentLoginHint');
     const replyContext = document.getElementById('replyContext');
     const replyContextText = document.getElementById('replyContextText');
@@ -36,7 +39,19 @@
     }
 
     function updateCounter() {
-      counter.textContent = `${content.value.length} / 2000`;
+      const currentLength = content.value.length;
+      counter.textContent = `${currentLength} / ${maxLength}`;
+
+      if (currentLength >= maxLength) {
+        characterWarning.textContent = `Character limit reached (${maxLength} characters).`;
+        characterWarning.className = 'small text-danger mt-2 mb-0';
+      } else if (currentLength >= warningThreshold) {
+        characterWarning.textContent = `Approaching the ${maxLength}-character limit.`;
+        characterWarning.className = 'small text-warning-emphasis mt-2 mb-0';
+      } else {
+        characterWarning.textContent = '';
+        characterWarning.className = 'small d-none mt-2 mb-0';
+      }
     }
 
     function formatDate(value) {
@@ -76,12 +91,35 @@
 
       const body = document.createElement('p');
       body.className = 'comment-body mt-3 mb-2';
-      body.textContent = comment.content || '';
+      const commentText = comment.content || '';
+      body.textContent = commentText;
 
       const actionBar = document.createElement('div');
       actionBar.className = 'comment-actions';
       const currentUser = session?.getUser();
       const ownsComment = Boolean(currentUser?.id && comment.author?.id && String(currentUser.id) === String(comment.author.id));
+
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.className = 'btn btn-link btn-sm text-decoration-none p-0 me-2';
+      copyButton.textContent = 'Copy';
+      let copyFeedbackTimer;
+      copyButton.addEventListener('click', async () => {
+        copyButton.disabled = true;
+        try {
+          await navigator.clipboard.writeText(commentText);
+          copyButton.textContent = 'Copied!';
+          window.clearTimeout(copyFeedbackTimer);
+          copyFeedbackTimer = window.setTimeout(() => {
+            copyButton.textContent = 'Copy';
+          }, 2000);
+        } catch {
+          showStatus('Could not copy comment text. Please try again.', 'warning');
+        } finally {
+          copyButton.disabled = false;
+        }
+      });
+      actionBar.append(copyButton);
 
       const likeButton = document.createElement('button');
       likeButton.type = 'button';

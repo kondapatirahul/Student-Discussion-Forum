@@ -1,7 +1,24 @@
 .dashboard-page { min-height: 100vh; background: #f8f9fd; }
 .dashboard-container { max-width: 1160px; }
 .dashboard-heading h1 { letter-spacing: -.045em; }
-.metric-card, .panel-card { background: #fff; border: 1px solid #e9edf6; border-radius: 16px; padding: 1.35rem; }
+
+.metric-card, .panel-card {
+  background: #fff;
+  border: 1px solid #e9edf6;
+  border-radius: 16px;
+  padding: 1.35rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.metric-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(23, 33, 59, 0.1);
+}
+
 .metric-top { display: flex; align-items: center; justify-content: space-between; }
 .metric-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-weight: 800; }
 .metric-blue { color: #425de6; background: #eaf0ff; }
@@ -16,5 +33,14 @@
 .category-list { display: grid; gap: .6rem; }
 .category-row { display: flex; justify-content: space-between; align-items: center; padding: .8rem .9rem; border-radius: 11px; background: #f8f9fd; color: #39445d; font-size: .88rem; font-weight: 600; }
 .category-count { min-width: 28px; padding: .2rem .45rem; border-radius: 8px; background: #fff; color: #6c7690; text-align: center; font-size: .75rem; }
-.dashboard-tip { border: 1px solid #e4e9fb; border-radius: 15px; background: #f1f4ff; }
+.dashboard-tip {
+  border: 1px solid #e4e9fb;
+  border-radius: 15px;
+  background: #f1f4ff;
+  box-shadow: 0 4px 14px rgba(29, 48, 100, 0.04);
+}
 .tip-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px; color: #425de6; background: #fff; font-size: 1.1rem; }
+
+.category-row:hover {
+  background: #eef2ff;
+}

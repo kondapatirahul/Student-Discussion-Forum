@@ -11,15 +11,35 @@ document.addEventListener('DOMContentLoaded', async () => {
   const deleteButton = document.getElementById('deletePostButton');
   const editContent = document.getElementById('editContent');
   const editCounter = document.getElementById('editContentCounter');
+  const editWordCounter = document.getElementById('editContentWordCount');
   const postId = new URLSearchParams(window.location.search).get('id');
   let loadedPost = null;
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
   function formatDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return 'Date unavailable';
     return new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeStyle: 'short' }).format(date);
+  }
+
+  function formatRelativeDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Date unavailable';
+    const elapsed = Date.now() - date.getTime();
+    if (elapsed < 0) return formatDate(value);
+    if (elapsed < 60000) return 'Just now';
+
+    const minutes = Math.floor(elapsed / 60000);
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+
+    const hours = Math.floor(elapsed / 3600000);
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+
+    const days = Math.floor(elapsed / 86400000);
+    return days === 1 ? 'Yesterday' : `${days} days ago`;
   }
 
   function showFailure(message) {
@@ -41,18 +61,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function updateContentCounter() {
     editCounter.textContent = `${editContent.value.length} / 10000`;
+    const wordCount = editContent.value.trim().split(/\s+/).filter(Boolean).length;
+    editWordCounter.textContent = `${wordCount} words`;
   }
 
   function renderPost(post) {
     loadedPost = post;
     document.title = `${post.title || 'Discussion'} — CampusTalk`;
     document.getElementById('postCategory').textContent = post.category || 'General';
-    document.getElementById('postDate').dateTime = post.createdAt || '';
-    document.getElementById('postDate').textContent = `Published ${formatDate(post.createdAt)}`;
+    const postDate = document.getElementById('postDate');
+    postDate.dateTime = post.createdAt || '';
+    postDate.title = formatDate(post.createdAt);
+    postDate.textContent = `Published ${formatRelativeDate(post.createdAt)}`;
     document.getElementById('postTitle').textContent = post.title || 'Untitled discussion';
     document.getElementById('authorName').textContent = post.author?.name || 'Former student';
     document.getElementById('authorInitial').textContent = (post.author?.name || 'S').trim().charAt(0).toUpperCase();
-    document.getElementById('postContent').textContent = post.content || '';
+    const content = post.content || '';
+    document.getElementById('postContent').textContent = content;
+    const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('readingTime').textContent = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
     const likeButton = document.getElementById('postLikeButton');
     const likeHint = document.getElementById('postLikeHint');
     likeButton.classList.toggle('is-liked', Boolean(post.isLiked));
@@ -92,6 +119,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     showFailure(`${error.message} Check your connection and try again.`);
     return;
   }
+
+  document.getElementById('printDiscussionButton').addEventListener('click', () => window.print());
+
+  const copyLinkButton = document.getElementById('copyDiscussionLink');
+  const copyLinkStatus = document.getElementById('copyLinkStatus');
+  let copyLinkStatusTimer;
+  copyLinkButton.addEventListener('click', async () => {
+    copyLinkButton.disabled = true;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyLinkStatus.textContent = 'Link copied successfully!';
+      copyLinkStatus.className = 'small text-success';
+    } catch {
+      copyLinkStatus.textContent = "Unable to copy the link. Please copy the URL from your browser's address bar.";
+      copyLinkStatus.className = 'small text-danger';
+    } finally {
+      copyLinkButton.disabled = false;
+      window.clearTimeout(copyLinkStatusTimer);
+      copyLinkStatusTimer = window.setTimeout(() => {
+        copyLinkStatus.textContent = '';
+        copyLinkStatus.classList.add('d-none');
+      }, 3000);
+    }
+  });
 
   document.getElementById('postLikeButton').addEventListener('click', async () => {
     const token = window.CampusTalkSession?.getToken();

@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const message = document.getElementById('feedMessage');
   const summary = document.getElementById('resultSummary');
   const pageSummary = document.getElementById('pageSummary');
+  const activeFilterIndicator = document.getElementById('activeFilterIndicator');
   const searchInput = document.getElementById('searchInput');
   const categoryFilter = document.getElementById('categoryFilter');
   const sortFilter = document.getElementById('sortFilter');
@@ -23,10 +24,36 @@ document.addEventListener('DOMContentLoaded', () => {
     message.classList.add('d-none');
   }
 
+  function updateFilterIndicator() {
+    const hasCategory = Boolean(categoryFilter.value);
+    const hasSearch = Boolean(searchInput.value.trim());
+    categoryFilter.classList.toggle('is-filter-active', hasCategory);
+    activeFilterIndicator.classList.toggle('d-none', !hasSearch && !hasCategory);
+  }
+
   function formatDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return 'Date unavailable';
     return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  }
+
+  function formatRelativeDate(value) {
+    if (value === null || value === undefined || value === '') return 'Date unavailable';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Date unavailable';
+    const elapsed = Date.now() - date.getTime();
+    if (elapsed < 0) return formatDate(value);
+    if (elapsed < 60000) return 'Just now';
+
+    const minutes = Math.floor(elapsed / 60000);
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+
+    const hours = Math.floor(elapsed / 3600000);
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+
+    const days = Math.floor(elapsed / 86400000);
+    return days === 1 ? 'Yesterday' : `${days} days ago`;
   }
 
   function makeReactionButton(targetType, targetId, count, liked) {
@@ -75,7 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = document.createElement('time');
     date.className = 'discussion-meta';
     date.dateTime = post.createdAt || '';
-    date.textContent = formatDate(post.createdAt);
+    date.title = formatDate(post.createdAt);
+    date.textContent = formatRelativeDate(post.createdAt);
     top.append(category, date);
 
     const title = document.createElement('h2');
@@ -176,17 +204,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const typingInField = target instanceof HTMLElement &&
+      (target.matches('input, textarea') || target.isContentEditable);
+
+    if (event.key === '/' && !typingInField && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+
+    if (event.key === 'Escape' && document.activeElement === searchInput) {
+      event.preventDefault();
+      const hadSearch = Boolean(searchInput.value);
+      searchInput.value = '';
+      updateFilterIndicator();
+      searchInput.blur();
+      if (hadSearch) {
+        state.page = 1;
+        loadPosts();
+      }
+    }
+  });
+
   document.getElementById('filterForm').addEventListener('submit', (event) => {
     event.preventDefault();
     state.page = 1;
+    updateFilterIndicator();
     loadPosts();
   });
+
+  searchInput.addEventListener('input', updateFilterIndicator);
+  categoryFilter.addEventListener('change', updateFilterIndicator);
 
   document.getElementById('clearFilters').addEventListener('click', () => {
     searchInput.value = '';
     categoryFilter.value = '';
     sortFilter.value = 'latest';
     state.page = 1;
+    updateFilterIndicator();
     loadPosts();
   });
 
@@ -206,5 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  updateFilterIndicator();
   loadPosts();
 });

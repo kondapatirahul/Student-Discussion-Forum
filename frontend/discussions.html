@@ -54,7 +54,10 @@
         <div class="col-lg-2 d-grid"><button class="btn btn-outline-primary" type="submit">Apply filters</button></div>
       </form>
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-        <span class="small text-secondary" id="resultSummary" role="status" aria-live="polite">Loading discussions…</span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-secondary" id="resultSummary" role="status" aria-live="polite">Loading discussions…</span>
+          <span class="badge rounded-pill bg-primary d-none" id="activeFilterIndicator" role="status" aria-live="polite">Filters Active</span>
+        </div>
         <button class="btn btn-link btn-sm text-decoration-none p-0" id="clearFilters" type="button">Clear filters</button>
       </div>
     </section>
@@ -71,7 +74,11 @@
   </main>
 
   <footer class="border-top py-4"><div class="container d-flex flex-wrap justify-content-between gap-2 small text-secondary"><span>© <span id="year"></span> CampusTalk Student Discussion Forum</span><a class="text-decoration-none" href="index.html">Back to home</a></div></footer>
+  <button class="btn btn-primary rounded-circle shadow back-to-top d-none" id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/back-to-top.js"></script>
   <script src="js/config.js"></script>\n  <script src="js/session.js"></script>
   <script src="js/discussions.js"></script>
 </body>
